@@ -1,5 +1,16 @@
 class Solution:
     def isValid(self, s: str) -> bool:
-        while "()" in s or "[]" in s or "{}" in s:
-            s = s.replace("()", "").replace("[]", "").replace("{}", "")
-        return not s
+        if len(s) % 2:
+            return False
+
+        pairs = {")": "(", "]": "[", "}": "{"}
+        stack = []
+
+        for ch in s:
+            if ch in pairs:
+                if not stack or stack.pop() != pairs[ch]:
+                    return False
+            else:
+                stack.append(ch)
+
+        return not stack
