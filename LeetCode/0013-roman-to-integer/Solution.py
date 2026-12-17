@@ -1,7 +1,8 @@
 class Solution:
     def romanToInt(self, s: str) -> int:
-        s = (s.replace("IV", "IIII").replace("IX", "VIIII")
-              .replace("XL", "XXXX").replace("XC", "LXXXX")
-              .replace("CD", "CCCC").replace("CM", "DCCCC"))
-        return sum(map({"I": 1, "V": 5, "X": 10, "L": 50,
-                        "C": 100, "D": 500, "M": 1000}.__getitem__, s))
+        c = s.count
+        return (1000 * c("M") + 500 * c("D") + 100 * c("C")
+                + 50 * c("L") + 10 * c("X") + 5 * c("V") + c("I")
+                - 2 * (c("IV") + c("IX"))
+                - 20 * (c("XL") + c("XC"))
+                - 200 * (c("CD") + c("CM"))) 
