@@ -1,10 +1,12 @@
 class Solution:
     def removeElement(self, nums: list[int], val: int) -> int:
-        k = 0
+        i, n = 0, len(nums)
 
-        for x in nums:
-            if x != val:
-                nums[k] = x
-                k += 1
+        while i < n:
+            if nums[i] == val:
+                nums[i] = nums[n - 1]   # replace with the last element
+                n -= 1                  # don't advance i, re-check the swapped value
+            else:
+                i += 1
 
-        return k
+        return n
